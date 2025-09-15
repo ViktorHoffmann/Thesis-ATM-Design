@@ -3,6 +3,8 @@ import json
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 
+mpl.rcParams['savefig.dpi'] = 600 #png quality
+
 try:
     with open("setup.json", "r") as f:
         data = json.load(f)
@@ -77,7 +79,7 @@ ax1.legend()
 if DEVELOPMENT_MODE:
     ax1.set_title('Eicosan: effektives $c_p$ ohne Spike (Block in Mushy-Zone)')
 else:
-    fig1.savefig("eicosane_cpvst_total.pdf", bbox_inches="tight")
+    fig1.savefig("eicosane_cpvst_total.png", bbox_inches="tight")
 
 # === Plot B: Sensibles Cp (UDF) ===
 fig2, ax2 = plt.subplots(constrained_layout=True)
@@ -92,4 +94,4 @@ if DEVELOPMENT_MODE:
     ax2.set_title('Eicosan: sensibles $c_p$ (UDF)')
     plt.show()
 else:
-    fig2.savefig("eicosane_cpvst_sensible.pdf", bbox_inches="tight")
+    fig2.savefig("eicosane_cpvst_sensible.png", bbox_inches="tight")

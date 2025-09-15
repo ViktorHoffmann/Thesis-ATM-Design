@@ -8,6 +8,8 @@ import matplotlib as mpl
 from mpl_toolkits.axes_grid1.inset_locator import mark_inset
 from scipy.optimize import curve_fit
 
+mpl.rcParams['savefig.dpi'] = 600 #png quality
+
 # === CONFIGURATION ===
 
 # Load data from setup.json and result.json
@@ -183,7 +185,7 @@ mark_inset(ax1a, axins, loc1=2, loc2=4, fc="none", ec="0.5")
 if DEVELOPMENT_MODE:
     ax1a.set_title("PCM W\"armestrom (ohne Simulation)")
 else:
-    fig1a.savefig("pcm_radiator_hybrid_heatflux_nosim.pdf", bbox_inches="tight")
+    fig1a.savefig("pcm_radiator_hybrid_heatflux_nosim.png", bbox_inches="tight")
 
 
 fig1, ax1 = plt.subplots(constrained_layout=True)
@@ -243,7 +245,7 @@ if DEVELOPMENT_MODE:
     ax1.set_title("PCM Wärmestrom")
     print(f"Fitted Gaussian parameters:\na={popt[0]:.2f}, b={popt[1]:.2f}, c={popt[2]:.2f}, d={popt[3]:.2f}")
 else:
-    fig1.savefig("pcm_radiator_hybrid_heatflux_with_sim.pdf", bbox_inches="tight")
+    fig1.savefig("pcm_radiator_hybrid_heatflux_with_sim.png", bbox_inches="tight")
 
 # === PLOTTING FLUID NUMBERS ===
 fig2, ax2 = plt.subplots(constrained_layout=True)
@@ -273,7 +275,7 @@ if DEVELOPMENT_MODE:
     max_x = x_values[max_index]
     print(f"Maximum Reynolds number: {max_value} at x = {max_x}")
 else:
-    fig2.savefig("re_pr_during_flight.pdf", bbox_inches="tight")
+    fig2.savefig("re_pr_during_flight.png", bbox_inches="tight")
 
 # === PLOTTING DYNAMIC PRESSURE ===
 fig3, ax3 = plt.subplots(constrained_layout=True)
@@ -292,7 +294,7 @@ if DEVELOPMENT_MODE:
     max_x = x_values[max_index]
     print(f"Maximum Dynamic Pressure: {max_value} at x = {max_x}")
 else:
-    fig3.savefig("dynp_during_flight.pdf", bbox_inches="tight")
+    fig3.savefig("dynp_during_flight.png", bbox_inches="tight")
 
 # === PLOT: ALTITUDE OVER TIME ===
 fig4, ax4 = plt.subplots(constrained_layout=True)
@@ -301,7 +303,7 @@ ax4.set_xlabel("Zeit [s]")
 ax4.set_ylabel("Höhe [m]")
 ax4.set_title("Flug Höhe" if DEVELOPMENT_MODE else "")
 if not DEVELOPMENT_MODE:
-    fig4.savefig("altitude_over_time.pdf", bbox_inches="tight")
+    fig4.savefig("altitude_over_time.png", bbox_inches="tight")
 
 # === PLOT: VELOCITY OVER TIME ===
 fig5, ax5 = plt.subplots(constrained_layout=True)
@@ -310,7 +312,7 @@ ax5.set_xlabel("Zeit [s]")
 ax5.set_ylabel("Geschwindigkeit [m/s]")
 ax5.set_title("Flug Geschwindigkeit" if DEVELOPMENT_MODE else "")
 if not DEVELOPMENT_MODE:
-    fig5.savefig("velocity_over_time.pdf", bbox_inches="tight")
+    fig5.savefig("velocity_over_time.png", bbox_inches="tight")
 
 # === PLOT: PRESSURE OVER TIME ===
 fig6, ax6 = plt.subplots(constrained_layout=True)
@@ -319,7 +321,7 @@ ax6.set_xlabel("Zeit [s]")
 ax6.set_ylabel("Luftdruck [Pa]")
 ax6.set_title("Flug Luftdruck" if DEVELOPMENT_MODE else "")
 if not DEVELOPMENT_MODE:
-    fig6.savefig("pressure_over_time.pdf", bbox_inches="tight")
+    fig6.savefig("pressure_over_time.png", bbox_inches="tight")
 
 # === PLOT: TEMPERATURE OVER TIME ===
 fig7, ax7 = plt.subplots(constrained_layout=True)
@@ -328,7 +330,7 @@ ax7.set_xlabel("Zeit [s]")
 ax7.set_ylabel("Temperatur [K]")
 ax7.set_title("Flug Lufttemperatur" if DEVELOPMENT_MODE else "")
 if not DEVELOPMENT_MODE:
-    fig7.savefig("temperature_over_time.pdf", bbox_inches="tight")
+    fig7.savefig("temperature_over_time.png", bbox_inches="tight")
 
 # === PLOT: ACCELERATION OVER TIME ===
 fig8, ax8 = plt.subplots(constrained_layout=True)
@@ -337,7 +339,7 @@ ax8.set_xlabel("Zeit [s]")
 ax8.set_ylabel(r"Beschleunigung [$\mathrm{m/s^2}$]")
 ax8.set_title("Flug Beschleunigung" if DEVELOPMENT_MODE else "")
 if not DEVELOPMENT_MODE:
-    fig8.savefig("acceleration_over_time.pdf", bbox_inches="tight")
+    fig8.savefig("acceleration_over_time.png", bbox_inches="tight")
 
 # === APPROXIMATED ACCELERATION FROM UDF ===
 acc_udf = np.zeros_like(time)
@@ -359,7 +361,7 @@ ax9.set_title("Approximierte Beschleunigung" if DEVELOPMENT_MODE else "")
 ax9.legend()
 
 if not DEVELOPMENT_MODE:
-    fig9.savefig("approximate_acceleration_over_time.pdf", bbox_inches="tight")
+    fig9.savefig("approximate_acceleration_over_time.png", bbox_inches="tight")
 
 
 # calculate simulation fit capacity result

@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 #from mpl_toolkits.axes_grid1.inset_locator import mark_inset
 
+mpl.rcParams['savefig.dpi'] = 600 #png quality
+
 # import setup
 try:
     with open("setup.json", "r") as f:
@@ -95,7 +97,7 @@ ax1.legend()
 if DEVELOPMENT_MODE:
     ax1.set_title("spezifischer Wärmestrom Hülle")
 else:
-    fig1.savefig("maxQ_compare_heatflux.pdf", bbox_inches="tight")
+    fig1.savefig("maxQ_compare_heatflux.png", bbox_inches="tight")
 
 # hull yplus plots
 fig2, ax2 = plt.subplots(constrained_layout=True)
@@ -111,7 +113,7 @@ ax2.legend()
 if DEVELOPMENT_MODE:
     ax2.set_title("y+ entlang der Hülle")
 else:
-    fig2.savefig("maxQ_compare_yplus.pdf", bbox_inches="tight")
+    fig2.savefig("maxQ_compare_yplus.png", bbox_inches="tight")
 
 if DEVELOPMENT_MODE:
     plt.show()

@@ -6,7 +6,7 @@ from scipy.constants import Stefan_Boltzmann, pi
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 
-
+mpl.rcParams['savefig.dpi'] = 600 #png quality
 
 # === configuration ===
 # load data from setup.json
@@ -90,7 +90,7 @@ if DEVELOPMENT_MODE:
 
 # Save it if not in dev mode
 if not DEVELOPMENT_MODE:
-    fig1.savefig("radiator_leistung.pdf", bbox_inches="tight")
+    fig1.savefig("radiator_leistung.png", bbox_inches="tight")
 
 if DEVELOPMENT_MODE:
     plt.show()

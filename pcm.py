@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import matplotlib as mpl
 from sympy import Symbol, solve
 
+mpl.rcParams['savefig.dpi'] = 600 #png quality
+
 # === CONFIGURATION ===
 def load_json(filename):
     try:
@@ -82,8 +84,8 @@ def plot_contour(X, Y, Z, title, label, filename):
     else:
         fig.savefig(filename, bbox_inches="tight")
 
-plot_contour(L_vals, H_vals, m_ges, "PCM Masse nach Länge und Höhe", '%1.3f [kg]', "pcm_mass.pdf")
-plot_contour(L_vals, H_vals, Q_ges, "PCM Wärmekapazität nach Länge und Höhe", '%1.0f [J]', "pcm_heat_capacity.pdf")
+plot_contour(L_vals, H_vals, m_ges, "PCM Masse nach Länge und Höhe", '%1.3f [kg]', "pcm_mass.png")
+plot_contour(L_vals, H_vals, Q_ges, "PCM Wärmekapazität nach Länge und Höhe", '%1.0f [J]', "pcm_heat_capacity.png")
 
 # === SOLUTION HELPERS ===
 def solve_positive_real(expr, sym):
